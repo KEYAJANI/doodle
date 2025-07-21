@@ -1,0 +1,166 @@
+.landing-page {
+  width: 100%;
+  height: 100vh;
+  background-color: var(--primary-white);
+  background-image: url('/backgroundVersion3.png');
+  background-repeat: repeat;
+  background-size: auto 54rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-content {
+  width: 100%;
+  max-width: 440px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 40px 20px;
+  position: relative;
+}
+
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.main-logo {
+  width: 310px;
+  height: auto;
+  max-height: 350px;
+  object-fit: contain;
+  /* filter: drop-shadow(var(--box-shadow)); */
+}
+
+.cta-section {
+  width: 250px;
+}
+
+.view-menu-btn {
+  width: 100%;
+  height: 52px;
+  background-color: var(--primary-blue);
+  border-radius: var(--border-radius);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row; /* Default LTR layout */
+  gap: 16px;
+  cursor: pointer;
+  box-shadow: var(--box-shadow);
+  transition: all 0.3s ease;
+}
+
+/* RTL/LTR button layouts */
+.view-menu-btn.rtl .btn-icon {
+  transform: scaleX(-1); /* Flip icon horizontally for RTL */
+}
+
+.view-menu-btn:hover {
+  background-color: #2a4a7a;
+  transform: translateY(-2px);
+  box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.view-menu-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--box-shadow);
+}
+
+.btn-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.21em;
+  color: var(--primary-white);
+}
+
+.btn-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--primary-white);
+}
+
+.social-section {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-icons {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.social-icon {
+  width: 48px;
+  height: 48px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+  transform: scale(1.1);
+}
+
+.icon-circle {
+  width: 40px;
+  height: 40px;
+  background-color: var(--primary-yellow);
+  border-radius: 50%;
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-circle img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 440px) {
+  .landing-content {
+    width: 100vw;
+    gap: 30px;
+    padding: 30px 15px;
+  }
+  
+  .main-logo {
+    width: 240px;
+    max-height: 300px;
+  }
+  
+  .cta-section {
+    width: 220px;
+  }
+  
+  .view-menu-btn {
+    height: 48px;
+  }
+  
+  .btn-text {
+    font-size: 18px;
+  }
+}

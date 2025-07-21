@@ -1,0 +1,217 @@
+/**
+ * GLOBAL STYLES & BILINGUAL FONT SYSTEM
+ * 
+ * This file contains:
+ * - Google Fonts imports (Inter for English, Zain for Arabic)
+ * - Global CSS variables and reset
+ * - RTL/LTR direction classes
+ * - Language-specific font overrides
+ * 
+ * FONT SYSTEM:
+ * - Inter: Clean, modern font for English text
+ * - Zain: Beautiful Arabic typography from Google Fonts
+ * - Automatic font switching based on language classes
+ */
+
+/* GOOGLE FONTS - BILINGUAL SUPPORT */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');        /* English Font */
+@import url('https://fonts.googleapis.com/css2?family=Zain:wght@200;300;400;700;800;900&display=swap'); /* Arabic Font */
+
+:root {
+  /* Doodle Color Palette */
+  --primary-blue: #1C3563;
+  --primary-white: #FFFFFF;
+  --primary-yellow: #FEBD12;
+  --primary-black: #000000;
+  
+  /* Design System */
+  --border-radius: 12px;
+  --box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  --container-width: 440px;
+  
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  
+  color: var(--primary-black);
+  background-color: var(--primary-white);
+  
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background-color: transparent;
+}
+
+.app-container {
+  width: 100%;
+  max-width: var(--container-width);
+  min-height: 100vh;
+  position: relative;
+  background-color: var(--primary-white);
+  background-image: url('/background.png');
+  background-repeat: repeat;
+  background-size: auto 54rem;
+  overflow-x: hidden;
+}
+
+
+button {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+}
+
+p {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+}
+
+/* Mobile-first responsive design */
+@media (max-width: 440px) {
+  .app-container {
+    width: 100vw;
+  }
+}
+
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+/* Hide scrollbar for Firefox */
+html {
+  scrollbar-width: none;
+}
+
+/**
+ * BILINGUAL FONT SYSTEM
+ * 
+ * Base font classes that are applied dynamically based on language:
+ * - .font-english: Applied when currentLanguage === 'english'
+ * - .font-arabic: Applied when currentLanguage === 'arabic'
+ * 
+ * BACKEND NOTE: Language switching logic is in MenuPage.jsx and LandingPage.jsx
+ */
+
+/* Base language font classes */
+.font-english {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.font-arabic {
+  font-family: 'Zain', 'Inter', system-ui, sans-serif;
+}
+
+/**
+ * ARABIC FONT OVERRIDES - HIGH SPECIFICITY
+ * 
+ * These rules ensure Arabic font (Zain) takes precedence over existing
+ * component-specific font declarations. Required because some components
+ * have their own font-family rules that need to be overridden for Arabic.
+ * 
+ * CSS Specificity: .component-class.font-arabic (0,2,0) beats .component-class (0,1,0)
+ */
+
+.category-group-title.font-arabic {
+  font-family: 'Zain', 'Inter', system-ui, sans-serif;
+}
+
+.product-name.font-arabic {
+  font-family: 'Zain', 'Inter', system-ui, sans-serif;
+}
+
+.category-name.font-arabic {
+  font-family: 'Zain', 'Inter', system-ui, sans-serif;
+}
+
+.categories-title.font-arabic {
+  font-family: 'Zain', 'Inter', system-ui, sans-serif;
+}
+
+.btn-text.font-arabic {
+  font-family: 'Zain', 'Inter', system-ui, sans-serif;
+}
+
+/**
+ * RTL/LTR DIRECTION SYSTEM
+ * 
+ * Controls text direction and alignment based on language:
+ * - .rtl: Right-to-left (Arabic) - text flows from right to left
+ * - .ltr: Left-to-right (English) - text flows from left to right
+ * 
+ * Applied dynamically based on currentLanguage state:
+ * - English: gets 'ltr' class
+ * - Arabic: gets 'rtl' class
+ * 
+ * BACKEND NOTE: This handles proper text flow for bilingual content
+ */
+
+/* Base RTL/LTR classes */
+.rtl {
+  text-align: right;
+  direction: rtl;    /* Browser native RTL support */
+}
+
+.ltr {
+  text-align: left;
+  direction: ltr;    /* Browser native LTR support */
+}
+
+/* Category scroll container direction - ensures natural scrolling */
+.categories-scroll-container.rtl {
+  direction: rtl;    /* Categories scroll right-to-left for Arabic */
+}
+
+.categories-scroll-container.ltr {
+  direction: ltr;    /* Categories scroll left-to-right for English */
+}
+
+/* Product price alignment in cards */
+.product-price.rtl {
+  text-align: right;
+  direction: rtl;
+}
+
+.product-price.ltr {
+  text-align: left;
+  direction: ltr;
+}
