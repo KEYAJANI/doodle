@@ -257,33 +257,14 @@ export const products = [
   },
 ];
 
-/**
- * UTILITY FUNCTIONS FOR DATA ACCESS
- * 
- * These functions help filter and access data.
- * When integrating with backend, these can be replaced with API calls.
- */
-
-/**
- * Get all products for a specific category
- * Backend equivalent: GET /api/categories/:categoryId/products
- */
 export const getProductsByCategory = (categoryId) => {
   return products.filter(product => product.categoryId === categoryId);
 };
 
-/**
- * Get all products
- * Backend equivalent: GET /api/products
- */
 export const getAllProducts = () => {
   return products;
 };
 
-/**
- * Get category information by ID
- * Backend equivalent: GET /api/categories/:categoryId
- */
 export const getCategoryById = (categoryId) => {
   return categories.find(category => category.id === categoryId);
 };

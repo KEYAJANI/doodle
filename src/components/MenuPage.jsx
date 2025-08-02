@@ -17,10 +17,20 @@
 import { useState, useEffect } from 'react';
 // eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
-import { categories, products, getProductsByCategory } from '../data/data';
+import { useData } from '../context/DataContext';
 import './MenuPage.css';
 
 const MenuPage = () => {
+  // GET DATA FROM CONTEXT (preloaded during loading screen)
+  const { 
+    categories, 
+    products, 
+    isDataLoading, 
+    dataError, 
+    isDataReady,
+    getProductsByCategory 
+  } = useData();
+  
   // CATEGORY FILTERING STATE
   const [selectedCategory, setSelectedCategory] = useState(null);
   
@@ -28,8 +38,13 @@ const MenuPage = () => {
   const [animationKey, setAnimationKey] = useState(0);
   
   // LANGUAGE STATE MANAGEMENT
-  const [currentLanguage, setCurrentLanguage] = useState('english');
+  const [currentLanguage, setCurrentLanguage] = useState('arabic');
   const [showLanguageDropdown, setShowLanguageDropdown] = useState(false);
+
+  /**
+   * DATA IS PRELOADED - No need to fetch here!
+   * Data is loaded during the loading screen and available via context
+   */
 
   /**
    * LOAD SAVED LANGUAGE FROM LOCAL STORAGE
@@ -95,6 +110,39 @@ const MenuPage = () => {
     category,
     products: displayProducts.filter(product => product.categoryId === category.id)
   }));
+
+  // Data should be ready after loading screen - no secondary loading needed
+
+  // Show error state (only if data failed to load during preload)
+  if (dataError) {
+    return (
+      <div className="menu-page error-state">
+        <div className="navbar">
+          <img 
+            src="/DoodlePNGlogo.png" 
+            alt="Doodle Restaurant Logo" 
+            className="navbar-logo"
+          />
+        </div>
+        <div className="error-content">
+          <div className="error-message">
+            <h2 className={`error-title ${currentLanguage === 'arabic' ? 'font-arabic' : 'font-english'}`}>
+              {currentLanguage === 'english' ? 'Unable to load menu' : 'تعذر تحميل القائمة'}
+            </h2>
+            <p className={`error-text ${currentLanguage === 'arabic' ? 'font-arabic' : 'font-english'}`}>
+              {dataError}
+            </p>
+            <button 
+              className="retry-button" 
+              onClick={() => window.location.reload()}
+            >
+              {currentLanguage === 'english' ? 'Try Again' : 'حاول مرة أخرى'}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <motion.div 
@@ -207,6 +255,11 @@ const MenuPage = () => {
                   </div>
                   <div className="product-info">
                     <h4 className={`product-name ${currentLanguage === 'arabic' ? 'font-arabic rtl' : 'font-english ltr'}`}>{product.name[currentLanguage] || product.name.english}</h4>
+                    {product.description && (
+                      <p className={`product-description ${currentLanguage === 'arabic' ? 'font-arabic rtl' : 'font-english ltr'}`}>
+                        {product.description[currentLanguage] || product.description.english}
+                      </p>
+                    )}
                     <p className={`product-price ${currentLanguage === 'arabic' ? 'rtl' : 'ltr'}`}>{product.price}</p>
                   </div>
                 </motion.div>

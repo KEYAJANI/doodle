@@ -6,6 +6,87 @@
   padding-bottom: 40px;
 }
 
+/* Loading and Error States */
+.menu-page.loading-state,
+.menu-page.error-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.loading-content,
+.error-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #ff6b35;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 16px;
+  color: #666;
+  margin: 0;
+}
+
+.error-message {
+  max-width: 400px;
+  padding: 30px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid #f0f0f0;
+}
+
+.error-title {
+  color: #d32f2f;
+  font-size: 24px;
+  margin: 0 0 16px 0;
+  font-weight: 600;
+}
+
+.error-text {
+  color: #666;
+  font-size: 14px;
+  margin: 0 0 24px 0;
+  line-height: 1.5;
+}
+
+.retry-button {
+  background-color: #ff6b35;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.retry-button:hover {
+  background-color: #e55a2b;
+  transform: translateY(-1px);
+}
+
 /* Navbar Section */
 .navbar {
   width: 100%;
@@ -178,15 +259,25 @@
 .category-name {
   position: absolute;
   bottom: 14px;
-  left: 10px;
   font-family: 'Inter', sans-serif;
   font-weight: 700;
-  font-size: 20px;
-  line-height: 1.21em;
+  font-size: 16px;
+  line-height: 1.25em;
   color: var(--primary-white);
-  text-align: left;
   max-width: calc(100% - 20px);
   word-wrap: break-word;
+}
+
+/* LTR text alignment and positioning */
+.category-name.ltr {
+  left: 10px;
+  text-align: left;
+}
+
+/* RTL text alignment and positioning */
+.category-name.rtl {
+  right: 10px;
+  text-align: right;
 }
 
 /* Products Section */
@@ -217,7 +308,7 @@
 
 .product-card {
   width: 174px;
-  height: 246px;
+  height: 305px;
   position: relative;
   border-radius: var(--border-radius);
   cursor: pointer;
@@ -232,7 +323,7 @@
 
 .product-image {
   width: 100%;
-  height: 185px;
+  height: 200px;
   border-radius: var(--border-radius) var(--border-radius) 0 0;
   overflow: hidden;
   position: relative;
@@ -245,33 +336,90 @@
 }
 
 .product-info {
-  padding: 8px 5px 15px 5px;
+  padding: 16px 8px 15px 8px;
   background-color: var(--primary-white);
   border-radius: 0 0 var(--border-radius) var(--border-radius);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 61px;
+  gap: 4px; /* Reduced gap since we added margin to elements */
+  height: 105px; /* Increased height for better spacing */
 }
 
 .product-name {
   font-family: 'Inter', sans-serif;
   font-weight: 700;
-  font-size: 12px;
-  line-height: 1.21em;
+  font-size: 14px;
+  line-height: 1.25em;
   color: var(--primary-black);
-  margin: 0 0 auto 0;
-  flex-grow: 1;
+  margin: 0 0 4px 0; /* Add bottom margin for spacing */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 3em; /* Increased from 2.5em to 3em for better spacing */
+}
+
+/* Language-specific padding for product name */
+.product-name.ltr {
+  padding-left: 4px;
+  text-align: left;
+}
+
+.product-name.rtl {
+  padding-right: 4px;
+  text-align: right;
+  font-weight: 800; /* Make Arabic text bolder */
+  font-size: 17px; /* Larger font for Arabic text */
 }
 
 .product-price {
   font-family: 'Inter', sans-serif;
   font-weight: 700;
-  font-size: 12px;
-  line-height: 1.21em;
+  font-size: 13px;
+  line-height: 1.25em;
   color: var(--primary-blue);
   margin: 0;
-  margin-top: auto;
+  margin-top: auto; /* Push price to bottom */
+}
+
+/* Product Description Styling */
+.product-description {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 1.3em;
+  color: #666;
+  margin: 0px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 1.3em; /* Exactly 1 line */
+}
+
+/* Language-specific padding for product description */
+.product-description.ltr {
+  padding-left: 4px;
+  text-align: left;
+}
+
+.product-description.rtl {
+  padding-right: 4px;
+  text-align: right;
+  font-size: 12px; /* Slightly larger for Arabic text readability */
+}
+
+/* Language-specific padding for product price */
+.product-price.ltr {
+  padding-left: 4px;
+  text-align: left;
+}
+
+.product-price.rtl {
+  padding-right: 4px;
+  text-align: right;
+  font-weight: 800; /* Make Arabic numbers bolder */
+  font-size: 15px; /* Larger font for Arabic numbers */
 }
 
 
@@ -307,7 +455,7 @@
   .product-card {
     width: calc(50vw - 26px);
     height: auto;
-    min-height: 220px;
+    min-height: 250px;
   }
   
   .products-grid {

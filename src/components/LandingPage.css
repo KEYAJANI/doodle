@@ -63,6 +63,11 @@
 }
 
 /* RTL/LTR button layouts */
+.view-menu-btn.rtl {
+  direction: ltr; /* Override global rtl direction for button */
+  text-align: center; /* Keep button text centered */
+}
+
 .view-menu-btn.rtl .btn-icon {
   transform: scaleX(-1); /* Flip icon horizontally for RTL */
 }

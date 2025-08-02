@@ -4,7 +4,7 @@ import Lottie from 'lottie-react';
 import { useState, useEffect } from 'react';
 import './LoadingScreen.css';
 
-const LoadingScreen = () => {
+const LoadingScreen = ({ showDataStatus = false, dataStatus = null }) => {
   const [animationData, setAnimationData] = useState(null);
 
   useEffect(() => {
@@ -49,6 +49,36 @@ const LoadingScreen = () => {
             />
           )}
         </motion.div>
+        
+        {/* Optional data loading status */}
+        {showDataStatus && dataStatus && (
+          <motion.div 
+            className="data-status"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1, duration: 0.5 }}
+          >
+            <div className="status-indicator">
+              {dataStatus.loading && (
+                <div className="status-item loading">
+                  <div className="status-spinner"></div>
+                  <span>Loading menu data...</span>
+                </div>
+              )}
+              {dataStatus.assetsLoading && (
+                <div className="status-item loading">
+                  <div className="status-spinner"></div>
+                  <span>Loading assets...</span>
+                </div>
+              )}
+              {dataStatus.completed && (
+                <div className="status-item completed">
+                  <span>✓ Ready</span>
+                </div>
+              )}
+            </div>
+          </motion.div>
+        )}
       </div>
     </motion.div>
   );

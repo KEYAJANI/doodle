@@ -25,7 +25,7 @@ const LandingPage = () => {
   const navigate = useNavigate();
   
   // LANGUAGE STATE - Syncs with MenuPage language selection
-  const [currentLanguage, setCurrentLanguage] = useState('english');
+  const [currentLanguage, setCurrentLanguage] = useState('arabic');
 
   /**
    * LANGUAGE PERSISTENCE
@@ -85,6 +85,9 @@ const LandingPage = () => {
         <div className="social-section">
           <div className="social-icons">
             <div className="social-icon facebook">
+              <a href="https://www.facebook.com/p/Doodle-Iraq-دوودل-عراق-61575901216239/" target="_blank" rel="noopener noreferrer" aria-label="Visit Doodle on Facebook" className="social-icon facebook">
+              
+              </a>
               <div className="icon-circle">
                 <img src="/facebookICON.png" alt="Facebook" />
               </div>
